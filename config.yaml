@@ -1,0 +1,74 @@
+# config.yaml - 系统配置文件
+# 路径配置均为相对项目根目录的路径
+
+# 模型相关配置
+model:
+  weights_path: "models/resnet50-weights/resnet50-********.pth"  # ResNet-50权重文件路径
+  input_size: 224                                                # 模型输入尺寸
+
+# 数据目录配置
+data:
+  raw_image_dir: "E:/raw/"                   # 原始图片存储目录
+  processed_dir: "data/processed"            # 预处理图片缓存目录（可选）
+  feature_dir: "data/features"               # 特征向量存储目录
+  metadata_dir: "data/image_metadata.json"   # 图片元数据文件路径"
+  cache_dir: "data/image_cache"              # 查询结果展示用图片缓存目录
+
+# 爬虫相关配置
+crawler:
+  API_KEY: "********"                                  # 图库网站的密钥
+  Meta_dir: "C:/sample/PythonProject/data"             # 元数据存储目录
+  Meta_filename: "image_metadata.json"                 # 元数据文件名
+
+# 增量训练配置
+training:
+  incremental_mode: true          # 是否启用增量模式
+  checkpoint_dir: "checkpoints"   # 检查点存储目录
+  incremental_batch_size: 0       # 单次增量最大文件数（0表示无限制）
+
+# 查询相关配置
+query:
+  source_url: "https://www.sample.com/photo"      # 版权数据库网址
+  similarity_threshold: 0.6                       # 触发增强查询的阈值
+  rotation_angles: [90, 180, 270]                 # 增强查询使用的旋转角度
+  result_merge_method: "max_pooling"              # 结果合并策略
+
+# 索引配置
+index:
+  save_dir: "index"                    # FAISS索引存储目录
+  auto_rebuild: true                   # 当特征更新时自动重建索引
+  rebuild_threshold: 0.2               # 触发重建的特征变化比例阈值
+
+# FAISS索引参数
+faiss:
+  index_type: "HNSW"                   # 索引类型（FLAT/IVF_FLAT/HNSW）
+  metric_type: "INNER_PRODUCT"         # 距离计算方式（L2/INNER_PRODUCT）
+  dimension: 2048                      # 特征向量维度（ResNet-50输出维度）
+  nlist: 100                           # IVF聚类中心数量
+  hnsw:
+    m: 32                              # HNSW层间连接数（仅HNSW索引需要）
+    ef_construction: 200               # 构建时的搜索深度
+  search_params:                       # 搜索参数
+    nprobe: 10                         # 搜索的聚类中心数量（IVF用）
+    ef_search: 100                     # 搜索深度（HNSW用）
+
+# 系统参数
+system:
+  gpu_acceleration: true               # 是否启用GPU加速
+  batch_size: 32                       # 特征提取批次大小
+  num_workers: 4                       # 数据加载线程数
+  log_level: "INFO"                    # 日志级别（DEBUG/INFO/WARNING/ERROR）
+
+# 高级配置（一般无需修改）
+advanced:
+  image_extensions:                    # 支持的图像文件扩展名
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+    - ".tiff"
+    - ".webp"
+  normalization_params:                # 图像归一化参数
+    mean: [0.485, 0.456, 0.406]        # ImageNet均值
+    std: [0.229, 0.224, 0.225]         # ImageNet方差
+  feature_dtype: "float32"             # 特征存储数据类型

@@ -1,0 +1,10 @@
+.idea/
+data/
+index/
+models/
+*.pyc
+
+#不上传测试报告
+test_FLAT/
+test_HNSW/
+test_IVF_FLAT/
